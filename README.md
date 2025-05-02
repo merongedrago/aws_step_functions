@@ -18,42 +18,36 @@
 ## Purpose of the project 
 
 
-## [Link to Youtube video]()
+## [Link to Youtube video](https://youtu.be/zQS6lyoUH2I)
+
+## Pictures from the State Machine 
+![Screenshot of a pipeline workings](visuals/steps_working.png)
+
+![Screenshot of test working](visuals/function_output.png)
+### Steps taken 
+
+1. Rust and Cargo Lambda are required for this project: `brew install rust`, `brew tap cargo-lambda/cargo-lambda`, and `brew install cargo-lambda`
+2. An AWS account is required. Sign up for the free tier.
+3. Set up your Cargo Lambda project `cargo lambda new new-lambda-project`
+4. Modify the template with your own additions or deletions.
+5. Do `cargo lambda watch` to test locally.
+6. Do `cargo lambda invoke --data-ascii "{ "number":10 }"` to test the Lambda function (arguments passed in may be different).
+7. Go to the AWS IAM web management console and add an IAM User for credentials.
+8. Attach policies `lambdafullaccess` and `iamfullaccess`.
+9. Finish user creation, open user details, and go to security credentials.
+10. Generate access key.
+11. Store AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, and AWS_REGION (your choice) in a `.env` file that won't be pushed with your repo (add to .gitignore).
+12. Export the vars by using `export` in the terminal. This lets cargo lambda know which AWS account to deploy to.
+13. Build your project for release `cargo lambda build --bin <name of bin> --release`.
+14. Deploy your project for release `cargo lambda deploy <name of bin>`.
+15. You do step 13 and 14 for the number of lambda functuions you want in your step function 
+16. Confirm all of your lambda fucntions can work indepedently (if you have a DynamoDB interaction make sure your lmabda function has the role to access DynamoDB)
+17. Make sure your first lambda fucntion response matches the request input of the second lambda function and so on 
+18. Once you confirm that, go to "State Machines" in AWS 
+19. Build your state machine 
+20. Test your state machine the result wil be the response of your final step function
 
 
-### Setup on zola 
 
-1. I followed the instructions [here](https://www.getzola.org/documentation/getting-started/installation/) on how to install zola locally and then ran 'zola init --force' to create an initial structure in the gitlab repository
-2. I followed the instructructions in the theme I had chosen [here](https://www.getzola.org/themes/project-portfolio/) that walked me through the steps of how to integrate it to my repository and modify it for my case.  
-
-### Deploy on AWS 
-
-After adapting the selected zola theme, I deployed it on AWS by creating a bucket on S3 where the static website can be hosted and an IAM user to allow the website to be updated when a new update is pushed into the gitlab respository. As pictured below, we can see the bucket on AWS and the link to the static website 
-
-<!-- ![Screenshot of a project page example](visuals/AWS_bucket.png)
-
-![Screenshot of a project page example](visuals/Inside_bucket.png) -->
-
-## Static website 
-
-### Front page 
-
-![Screenshot of a project page example](visuals/Front_page.png)
-
-### Projects page
-
-![Screenshot of a project page example](visuals/projects_lists.png)
-
-#### After clicking on 'Read more' on one of the projects 
-
-![Screenshot of a project page example](visuals/Proj_full_description.png)
-
-#### After clicking on 'Hackathon' as type of projects  
-
-![Screenshot of a project page example](visuals/Hackathon_page.png)
-
-### Skill and Technology page 
-
-![Screenshot of a project page example](visuals/skills_and_tech.png)
-
-
+## Resources
+1. https://gitlab.com/jeremymtan/jeremytan_ids721_individual4

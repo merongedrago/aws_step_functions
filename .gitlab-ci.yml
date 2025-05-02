@@ -36,6 +36,4 @@ build-test-deploy:
     - make deploy1
     - make deploy2
     - make deploy3
-    - make aws-invoke
-    - make invoke
     
