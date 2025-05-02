@@ -1,0 +1,31 @@
+[package]
+name = "meron_gedrago_individual_4"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "main"
+path = "src/main.rs"
+
+[[bin]]
+name = "db"
+path = "src/db.rs"
+
+
+[[bin]]
+name = "retrieve"
+path = "src/retrieve.rs"
+
+
+
+[dependencies]
+lambda_runtime = "0.13.0"
+serde = "1"
+tokio = { version = "1", features = ["macros"] }
+http = "1.2.0"
+thiserror = "2.0.11"
+aws-config = "1.6.1"
+aws-sdk-dynamodb = "1.71.0"
+serde_json = "1.0"
+anyhow = "1.0"
+
