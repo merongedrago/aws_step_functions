@@ -34,13 +34,13 @@ build3:
 	cargo lambda build --bin retrieve --release 
 
 deploy1:
-	cargo lambda deploy --binary-name main
+	cargo lambda deploy main
 
 deploy2:
-	cargo lambda deploy --binary-name db
+	cargo lambda deploy db
 
 deploy3:
-	cargo lambda deploy --binary-name retrieve
+	cargo lambda deploy retrieve
 
 # only did one but ideally do all 3
 aws-invoke: 
