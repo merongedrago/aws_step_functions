@@ -27,12 +27,15 @@ build-test-deploy:
     - tar -xzvf /tmp/cargo-lambda.tar.gz -C /tmp
     - mv /tmp/cargo-lambda ~/.cargo/bin/cargo-lambda
     - cargo lambda --version
-    # - make lint 
-    # - make format 
-    # - make test 
+    - make lint 
+    - make format 
+    - make test 
     - make build1
-    # - make build2
-    # - make build3
+    - make build2
+    - make build3
     - make deploy1
-    # - make deploy2
-    # - make deploy3
+    - make deploy2
+    - make deploy3
+    - make aws-invoke
+    - make invoke
+    
